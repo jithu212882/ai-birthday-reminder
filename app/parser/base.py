@@ -1,0 +1,35 @@
+from abc import ABC, abstractmethod
+from datetime import datetime
+from typing import Literal, Optional
+from pydantic import BaseModel, Field
+
+CategoryType = Literal["Birthday", "Anniversary", "To-Do", "Meeting", "Custom"]
+RepeatType = Literal["None", "Yearly", "Monthly", "Weekly"]
+
+
+class ReminderSchema(BaseModel):
+    title: str = Field(description="Concise, clean title of the reminder")
+    category: CategoryType = Field(default="To-Do", description="Reminder category")
+    date: str = Field(description="Date in YYYY-MM-DD format")
+    time: str = Field(default="09:00", description="Time in HH:MM (24-hour) format")
+    repeat: RepeatType = Field(default="None", description="Recurrence frequency")
+    advance_alert: str = Field(
+        default="Morning of event", description="Advance reminder alert timing"
+    )
+    is_birthday_call: bool = Field(default=False, description="Whether to schedule an AI birthday call")
+    recipient_name: Optional[str] = Field(default=None, description="Birthday call recipient name")
+    recipient_phone: Optional[str] = Field(default=None, description="Birthday call recipient phone")
+    sender_name: Optional[str] = Field(default=None, description="Birthday call sender name")
+    custom_message: Optional[str] = Field(default=None, description="Custom birthday wish message")
+    call_consent: bool = Field(default=False, description="User confirmed permission to call this number")
+
+
+class BaseReminderParser(ABC):
+    provider_name: str
+
+    @abstractmethod
+    async def parse(
+        self, transcript: str, current_datetime: datetime
+    ) -> ReminderSchema:
+        """Parse reminder details from transcript text."""
+        pass
