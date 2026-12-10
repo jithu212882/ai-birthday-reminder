@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-birthday-reminder
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: TRIAL_MODE
+        value: "true"
+      - key: DATABASE_PATH
+        value: reminders.db
+

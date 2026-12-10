@@ -504,3 +504,29 @@ select:focus {
 .secondary-button:hover {
   background-color: #f3f4f6;
 }
+
+.trial-mode-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Balanced Two-Column Desktop Layout */
+@media (min-width: 960px) {
+  .app-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .app-header {
+    grid-column: 1 / -1;
+  }
+  .saved-reminders-section {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+}

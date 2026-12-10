@@ -73,6 +73,10 @@ class ReminderIntent(BaseModel):
         default=None,
         description="Custom birthday wish message if stated by the user, else null."
     )
+    wish_text: Optional[str] = Field(
+        default=None,
+        description="Optional spoken wish text extracted from the user's utterance (e.g. 'wish her happy birthday da chellam'), else null."
+    )
 
 def validate_rrule(rrule_str: Optional[str]) -> Optional[str]:
     if not rrule_str:
@@ -117,10 +121,10 @@ def rrule_to_repeat_label(rrule_str: Optional[str]) -> str:
 
 class GeminiSemanticParser:
     def __init__(self, api_key: Optional[str] = None, model_name: Optional[str] = None):
-        raw_key = api_key or settings.GEMINI_API_KEY or ""
-        self.api_key = raw_key.strip().strip('"').strip("'")
-        self.model_name = model_name or settings.GEMINI_MODEL
-        self.client = genai.Client(api_key=self.api_key, vertexai=False) if self.api_key else None
+        self.model_name = model_name or settings.GEMINI_MODEL or "gemini-3-flash-preview"
+        project = (settings.GOOGLE_CLOUD_PROJECT or "").strip()
+        location = (settings.GOOGLE_CLOUD_LOCATION or "us-central1").strip()
+        self.client = genai.Client(vertexai=True, project=project, location=location) if project else None
 
     def _build_system_instruction(self, lang: str, active_reminders: List[Dict[str, Any]]) -> str:
         now_ist = datetime.now(IST_TZ)
@@ -190,7 +194,7 @@ Existing Active Reminders in Database:
 7. AI BIRTHDAY WISH CALL EXTRACTION:
 - If the user asks to call someone for their birthday (e.g., "Tomorrow at 9 AM call Reema on +919876543210 for her birthday" or "Schedule a birthday call to Arun on 9876543210 from Karthik saying have a great year"):
   * Set `is_birthday_call=true`, `occasion_type="birthday"`, `category="Personal"`.
-  * Extract `recipient_name`, `recipient_phone`, `sender_name` (if mentioned), and `custom_message` (if mentioned).
+  * Extract `recipient_name`, `recipient_phone`, `sender_name` (if mentioned), `custom_message` (if mentioned), and `wish_text` (any spoken wish phrase).
   * Do NOT invent a phone number if none was provided.
 
 Respond strictly matching the `ReminderIntent` JSON schema."""

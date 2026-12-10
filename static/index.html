@@ -53,7 +53,7 @@
       <form id="reminder-form" class="reminder-form">
         <div class="form-group full-width">
           <label for="reminder-title">Title</label>
-          <input type="text" id="reminder-title" name="title" placeholder="e.g., Sarah's Birthday" required>
+          <input type="text" id="reminder-title" name="title" placeholder="e.g., Sarah's Birthday">
         </div>
 
         <div class="form-grid">
@@ -105,47 +105,55 @@
               <option value="None">None</option>
             </select>
           </div>
-        </div>
 
-        <div class="birthday-call-toggle">
-          <label class="checkbox-label">
-            <input type="checkbox" id="is-birthday-call" name="is_birthday_call">
-            <span>Schedule AI Birthday Call</span>
-          </label>
-        </div>
-
-        <div id="birthday-call-fields" class="birthday-call-fields" style="display: none;">
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="bday-recipient-name">Recipient Name</label>
-              <input type="text" id="bday-recipient-name" placeholder="e.g., Reema">
-            </div>
-
-            <div class="form-group">
-              <label for="bday-recipient-phone">Recipient Phone Number</label>
-              <input type="tel" id="bday-recipient-phone" placeholder="+91 98765 43210">
-            </div>
-
-            <div class="form-group">
-              <label for="bday-sender-name">Your Name (Optional)</label>
-              <input type="text" id="bday-sender-name" placeholder="e.g., Karthik">
-            </div>
-
-            <div class="form-group full-width">
-              <label for="bday-custom-message">Custom Wish Message (Optional)</label>
-              <input type="text" id="bday-custom-message" placeholder="e.g., Wishing you a wonderful year ahead!">
-            </div>
+          <div class="form-group">
+            <label for="reminder-sender-name">From (Sender Name)</label>
+            <input type="text" id="reminder-sender-name" name="sender_name" value="Sree" placeholder="e.g., Sree">
           </div>
 
-          <label class="checkbox-label consent-label">
-            <input type="checkbox" id="bday-call-consent">
-            <span>I confirm I have permission to place an AI birthday call to this number.</span>
-          </label>
-
-          <div id="bday-call-status" class="bday-call-status" style="display: none;"></div>
+          <div class="form-group full-width">
+            <label for="reminder-custom-message">Your wish message (optional)</label>
+            <textarea id="reminder-custom-message" name="custom_message" rows="2" placeholder="Leave blank for an automatic AI wish"></textarea>
+          </div>
         </div>
 
+        <details id="advanced-details" style="margin-top: 10px; padding: 8px 12px; border: 1px solid #e5e7eb; border-radius: 8px;">
+          <summary style="cursor: pointer; font-size: 0.9rem; font-weight: 500; color: #374151;">Advanced</summary>
+          <div class="form-grid" style="margin-top: 10px;">
+            <div class="form-group">
+              <label for="reminder-phone">Phone Number</label>
+              <input type="tel" id="reminder-phone" name="phone_number" placeholder="Leave blank for personal number">
+              <span id="self-reminder-note" class="trial-mode-note">Calls your personal number automatically.</span>
+            </div>
+            <div class="form-group">
+              <label for="wish-lang-override">Wish Language</label>
+              <select id="wish-lang-override">
+                <option value="auto">Auto</option>
+                <option value="en-IN" selected>English (en-IN)</option>
+                <option value="ta-IN">Tamil (ta-IN)</option>
+                <option value="hi-IN">Hindi (hi-IN)</option>
+              </select>
+            </div>
+            <div class="form-group full-width" style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
+              <label id="notify-email-wrap" class="checkbox-label" style="display: none;">
+                <input type="checkbox" id="notify-email-cb">
+                <span>Also email me</span>
+              </label>
+              <label id="notify-telegram-wrap" class="checkbox-label" style="display: none;">
+                <input type="checkbox" id="notify-telegram-cb">
+                <span>Also send Telegram</span>
+              </label>
+            </div>
+          </div>
+        </details>
+
+        <div id="bday-call-status" class="bday-call-status" style="display: none;"></div>
         <div class="form-actions">
+          <select id="speak-create-lang" style="padding: 8px; border-radius: 6px; border: 1px solid #d1d5db;">
+            <option value="en-IN">en-IN</option>
+            <option value="ta-IN">ta-IN</option>
+          </select>
+          <button type="button" id="speak-create-btn" class="secondary-button">Speak to create</button>
           <button type="button" id="test-call-btn" class="secondary-button" style="display: none;">Test Call Now</button>
           <button type="submit" id="save-btn" class="primary-button">Save Reminder</button>
         </div>
@@ -154,9 +162,25 @@
 
     <!-- Bottom: Saved Reminders List -->
     <section class="saved-reminders-section">
+      <div id="due-wish-banner" class="due-wish-banner" style="display: none;"></div>
       <div class="section-label-row">
         <h2 class="card-section-title">Saved Reminders</h2>
         <span id="reminders-count" class="reminders-count">0 reminders</span>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+        <input type="text" id="reminder-search" placeholder="Search by title..." style="flex: 1; min-width: 160px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px;">
+        <select id="reminder-filter-category" style="padding: 8px; border: 1px solid #d1d5db; border-radius: 6px;">
+          <option value="">All Categories</option>
+          <option value="Birthday">Birthday</option>
+          <option value="Anniversary">Anniversary</option>
+          <option value="Personal">Personal</option>
+          <option value="Work">Work</option>
+          <option value="Health">Health</option>
+          <option value="Finance">Finance</option>
+          <option value="General">General</option>
+          <option value="To-Do">To-Do</option>
+        </select>
       </div>
 
       <div id="reminders-list" class="reminders-list">

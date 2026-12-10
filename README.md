@@ -157,3 +157,16 @@ Open `http://localhost:8000` in any modern web browser to access the application
   - `{"type": "transcript", "text": "...", "accumulated": "..."}`
   - `{"type": "reminder", "data": {...}, "transcript": "..."}`
 
+
+## Twilio Trial vs Paid Mode Environment Variables
+
+### Trial Mode (`TRIAL_MODE=true`, default)
+- `TWILIO_ACCOUNT_SID`: Twilio Account SID
+- `TWILIO_AUTH_TOKEN`: Twilio Auth Token
+- `TWILIO_VERIFIED_NUMBERS`: Comma-separated list of verified E.164 numbers (e.g. `+917708656064`)
+- `MAX_CALLS_PER_DAY`: Daily trial call cap (default `5`)
+- `DEEPGRAM_API_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`: Used for browser Pipecat AI wishes
+
+### Paid Mode (`TRIAL_MODE=false`)
+- `TWILIO_FROM_NUMBER`: Purchased Twilio phone number
+- `PUBLIC_BASE_URL`: Public HTTPS URL for TwiML / status callbacks
